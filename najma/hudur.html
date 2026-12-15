@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تسجيل الحضور والشهادة | الدرس التطبيقي - ابتدائية عياش</title>
+<meta name="description" content="سجّلي حضورك للدرس التطبيقي (حرف ش) بابتدائية عياش واحصلي على شهادتك فورا">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:#F4F8F5;color:#12281E;line-height:1.7}
+.top{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#FDF9EC;color:#0B3B2A;border-bottom:4px solid #F5C542}
+.top img{height:58px;width:auto}
+.top b{display:block;font-size:20px;font-weight:900}
+.top span{font-size:13px;font-weight:700;color:#3F5F52}
+.hero{background:linear-gradient(#0B6B3A,#06402B);color:#FDF9EC;text-align:center;padding:30px 18px 70px}
+.tag{display:inline-block;background:#F5C542;color:#0B2A1C;font-weight:900;font-size:15px;padding:3px 18px;border-radius:30px}
+h1{font-size:clamp(26px,7vw,42px);font-weight:900;line-height:1.5;margin:12px auto 8px;max-width:15em}
+h1 em{font-style:normal;color:#F5C542}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.meta span{background:#ffffff1f;border:1px solid #ffffff44;border-radius:30px;padding:2px 14px;font-size:14px;font-weight:700}
+.card{max-width:560px;margin:-44px auto 20px;background:#fff;border-radius:22px;box-shadow:0 12px 34px #06402b33;padding:22px 20px;position:relative}
+label{display:block;font-weight:900;font-size:17px;margin-bottom:6px;color:#0B3B2A}
+input{width:100%;font:inherit;font-size:19px;font-weight:700;padding:13px 16px;border:2px solid #BFD3C8;border-radius:14px;outline:0;background:#FAFDFB}
+input:focus{border-color:#0B6B3A}
+.btn{font:inherit;font-weight:900;font-size:19px;color:#fff;background:#0B6B3A;border:0;border-radius:40px;padding:12px 28px;margin-top:14px;cursor:pointer;width:100%;box-shadow:0 5px 0 #06402B}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #06402B}
+.btn.gold{background:#F5C542;color:#0B2A1C;box-shadow:0 5px 0 #B8901C}
+.btn:disabled{opacity:.6}
+.err{color:#B3261E;font-weight:700;margin-top:10px;min-height:1.6em;font-size:15px}
+.hint{font-size:14px;color:#52695D;margin-top:8px}
+#res{display:none;max-width:900px;margin:0 auto 28px;padding:0 14px;text-align:center}
+#res h2{font-size:24px;font-weight:900;color:#0B6B3A;margin:6px 0 12px}
+#pv{width:100%;height:auto;border-radius:10px;box-shadow:0 8px 26px #0003;background:#fff}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:6px auto 0}
+.again{display:inline-block;margin-top:16px;color:#52695D;font-size:14px;text-decoration:underline;cursor:pointer}
+foot{display:block;text-align:center;font-size:13px;color:#52695D;padding:6px 14px 26px}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.webp" alt="وزارة التعليم"><div><b>ابتدائية عياش</b><span>الإدارة العامة للتعليم بمنطقة جازان</span></div></div>
+<div class="hero">
+  <span class="tag">درس تطبيقي</span>
+  <h1>سجّلي حضورك <em>واحصلي على شهادتك</em></h1>
+  <div class="meta"><span>لغتي · الصف الأول الابتدائي (ب)</span><span>حرف (ش) · الوحدة الثالثة: مدينتي</span><span>الخميس ٨/٧/١٤٤٨هـ</span></div>
+</div>
+<div class="card" id="form">
+  <label for="nm">اسم المعلمة الثلاثي</label>
+  <input id="nm" autocomplete="name" placeholder="مثال: نورة محمد العتيبي" maxlength="60">
+  <div class="hint">اكتبي الاسم كما تريدينه على الشهادة، بالأحرف العربية.</div>
+  <button class="btn" id="go">سجّلي حضوري</button>
+  <div class="err" id="err"></div>
+</div>
+<div id="res">
+  <h2>تم تسجيل حضورك، شكرا لك</h2>
+  <canvas id="pv"></canvas>
+  <div class="acts"><button class="btn gold" id="pdf">تحميل الشهادة PDF</button><button class="btn" id="png">حفظ كصورة</button></div>
+  <span class="again" id="other">تسجيل معلمة أخرى من هذا الجهاز</span>
+</div>
+<foot>ابتدائية عياش · تعليم جازان</foot>
+<script src="jspdf.min.js"></script>
+<script src="cert.js"></script>
+<script>
+var $ = function (i) { return document.getElementById(i); }, cur = null;
+function show(name, serial) {
+  cur = { name: name, serial: serial };
+  loadAssets().then(function () {
+    var c = drawCert(name, serial), pv = $('pv');
+    pv.width = c.width; pv.height = c.height; pv.getContext('2d').drawImage(c, 0, 0);
+    $('form').style.display = 'none'; $('res').style.display = 'block';
+    $('res').scrollIntoView({ behavior: 'smooth' });
+  });
+}
+$('go').onclick = function () {
+  var n = $('nm').value.replace(/\s+/g, ' ').trim(), e = $('err');
+  e.textContent = '';
+  if (!/^[ء-يً-ٟ ]{5,60}$/.test(n) || n.split(' ').length < 2) { e.textContent = 'اكتبي اسمك بالأحرف العربية (اسمان على الأقل).'; return; }
+  var b = $('go'); b.disabled = true; b.textContent = 'جاري التسجيل...';
+  fetch('/api/hudur', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n }) })
+    .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+    .then(function (j) { try { localStorage.setItem('hd_reg', JSON.stringify({ name: j.name, serial: j.serial })); } catch (x) {} show(j.name, j.serial); })
+    .catch(function (j) { e.textContent = j && j.error === 'name' ? 'تعذّر قبول الاسم، تأكدي أنه بالأحرف العربية.' : 'تعذّر الاتصال، حاولي مرة أخرى.'; })
+    .then(function () { b.disabled = false; b.textContent = 'سجّلي حضوري'; });
+};
+$('nm').onkeydown = function (e) { if (e.key === 'Enter') $('go').click(); };
+$('pdf').onclick = function () { loadAssets().then(function () { certPdf(cur.name, cur.serial).save('شهادة حضور - ' + cur.name + '.pdf'); }); };
+$('png').onclick = function () {
+  $('pv').toBlob(function (bl) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'شهادة حضور - ' + cur.name + '.png'; a.click(); }, 'image/png');
+};
+$('other').onclick = function () { try { localStorage.removeItem('hd_reg'); } catch (x) {} $('res').style.display = 'none'; $('form').style.display = 'block'; $('nm').value = ''; scrollTo(0, 0); };
+try { var s = JSON.parse(localStorage.getItem('hd_reg') || 'null'); if (s && s.name) show(s.name, s.serial); } catch (x) {}
+</script>
+</body>
+</html>

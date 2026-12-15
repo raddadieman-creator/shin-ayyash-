@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>كشف حضور الدرس التطبيقي | ابتدائية عياش</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:#F4F8F5;color:#12281E;line-height:1.7}
+.top{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#FDF9EC;color:#0B3B2A;border-bottom:4px solid #F5C542}
+.top img{height:58px;width:auto}.top b{display:block;font-size:20px;font-weight:900}.top span{font-size:13px;font-weight:700;color:#3F5F52}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:26px;font-weight:900;color:#0B6B3A}
+.sub{color:#52695D;font-size:15px;margin-bottom:12px}
+.count{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 4px 16px #06402b1f;margin-bottom:12px}
+.count b{font-size:42px;font-weight:900;color:#0B6B3A;line-height:1}
+.row{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #E1ECE5;background:#fff}
+.row:nth-child(even){background:#F3F8F5}
+.row i{font-style:normal;font-weight:900;color:#0B6B3A}
+.row small{color:#52695D;font-size:13px;white-space:nowrap}
+.list{border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #06402b14;margin-top:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:900;font-size:17px;color:#fff;background:#0B6B3A;border:0;border-radius:40px;padding:10px 24px;cursor:pointer;box-shadow:0 4px 0 #06402B}
+.btn.gold{background:#F5C542;color:#0B2A1C;box-shadow:0 4px 0 #B8901C}
+.btn:disabled{opacity:.6}
+.msg{padding:30px 10px;text-align:center;color:#52695D;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.webp" alt="وزارة التعليم"><div><b>ابتدائية عياش</b><span>الإدارة العامة للتعليم بمنطقة جازان</span></div></div>
+<main>
+  <h1>كشف حضور الدرس التطبيقي</h1>
+  <div class="sub">حرف (ش) · لغتي · الصف الأول الابتدائي (ب) · الخميس ٨/٧/١٤٤٨هـ</div>
+  <div class="count"><b id="n">٠</b><span>حاضرة حتى الآن<br><small id="up" style="color:#52695D"></small></span></div>
+  <div class="acts"><button class="btn gold" id="pdf" disabled>تحميل كشف الحضور PDF</button><button class="btn" id="ref">تحديث</button></div>
+  <div class="list" id="ls"><div class="msg">جاري التحميل...</div></div>
+</main>
+<script src="jspdf.min.js"></script>
+<script src="cert.js"></script>
+<script>
+var K = new URLSearchParams(location.search).get('k') || '', data = [];
+function hhmm(ts) { return ar(new Date(ts).toLocaleTimeString('en-GB', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit' })); }
+function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+function load() {
+  fetch('/api/hudur?k=' + encodeURIComponent(K), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.list) { $('ls').innerHTML = '<div class="msg">الرابط غير صالح. استخدمي رابط الكشف الخاص بالمعلمة.</div>'; return; }
+    data = j.list.map(function (i) { return { name: i.name, serial: i.serial, time: hhmm(i.ts) }; });
+    $('n').textContent = ar(j.count);
+    $('up').textContent = 'آخر تحديث ' + hhmm(Date.now());
+    $('pdf').disabled = !data.length;
+    $('ls').innerHTML = data.length ? data.map(function (d, i) { return '<div class="row"><i>' + ar(i + 1) + '</i><span>' + esc(d.name) + '</span><small>' + d.time + '</small></div>'; }).join('') : '<div class="msg">لا توجد حاضرات بعد.</div>';
+  }).catch(function () { $('ls').innerHTML = '<div class="msg">تعذّر الاتصال، اضغطي تحديث.</div>'; });
+}
+function $(i) { return document.getElementById(i); }
+$('ref').onclick = load;
+$('pdf').onclick = function () { loadAssets().then(function () { sheetPdf(data).save('كشف حضور الدرس التطبيقي - ابتدائية عياش.pdf'); }); };
+load(); setInterval(load, 20000);
+</script>
+</body>
+</html>
