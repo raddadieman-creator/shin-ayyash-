@@ -88,7 +88,7 @@ $('h').innerHTML=N.map((n,i)=>`<div class="h" style="animation-delay:${i*70}ms">
 $('p').innerHTML=P.map((t,i)=>`<button data-i="${i+1}">${t}</button>`).join('');
 let L=[];try{L=JSON.parse(localStorage.getItem('ayl')||'[]').filter(i=>P[i-1])}catch(_){}
 function star(i,fresh){const b=document.createElement('button');b.innerHTML=S;b.title=P[i-1];if(fresh)b.className='new';b.onclick=()=>{$('say').textContent='«'+P[i-1]+'»'};$('g').prepend(b);$('n').textContent=ar(27+$('g').children.length)}
-L.forEach(i=>star(i,false));$('n').textContent=ar(27+L.length);
+L.forEach(i=>star(i,false));$('n').textContent=ar(27+L.length);if(L.length)$('say').textContent='«'+P[L[L.length-1]-1]+'»';
 $('add').onclick=()=>$('m').classList.add('on');
 $('x').onclick=()=>$('m').classList.remove('on');
 $('m').onclick=e=>{if(e.target.id==='m')$('m').classList.remove('on')};
