@@ -86,14 +86,19 @@ const P=['حفظكم الله يا حماة الوطن','شكرا لكم يا ج
 const $=i=>document.getElementById(i),S='<svg><use href="#s"/></svg>',ar=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 $('h').innerHTML=N.map((n,i)=>`<div class="h" style="animation-delay:${i*70}ms">${S}<span>${n}</span></div>`).join('');
 $('p').innerHTML=P.map((t,i)=>`<button data-i="${i+1}">${t}</button>`).join('');
-let L=[];try{L=JSON.parse(localStorage.getItem('ayl')||'[]').filter(i=>P[i-1])}catch(_){}
-function star(i,fresh){const b=document.createElement('button');b.innerHTML=S;b.title=P[i-1];if(fresh)b.className='new';b.onclick=()=>{$('say').textContent='«'+P[i-1]+'»'};$('g').prepend(b);$('n').textContent=ar(27+$('g').children.length)}
-L.forEach(i=>star(i,false));$('n').textContent=ar(27+L.length);if(L.length)$('say').textContent='«'+P[L[L.length-1]-1]+'»';
+const API='https://najma-ayyash.vercel.app/api/stars';
+let seen=new Set(),total=0,busy=0;
+function star(r,fresh){if(seen.has(r.id))return;seen.add(r.id);const i=r.phrase,b=document.createElement('button');b.innerHTML=S;b.title=P[i-1];if(fresh)b.className='new';b.onclick=()=>{$('say').textContent='«'+P[i-1]+'»'};$('g').prepend(b)}
+function count(){$('n').textContent=ar(27+Math.max(total,seen.size))}
+async function load(first){try{const r=await fetch(API);if(!r.ok)return;const d=await r.json();total=d.count;d.stars.forEach(x=>star(x,!first));count();if(first&&d.stars.length)$('say').textContent='«'+P[d.stars[d.stars.length-1].phrase-1]+'»'}catch(_){}}
 $('add').onclick=()=>$('m').classList.add('on');
 $('x').onclick=()=>$('m').classList.remove('on');
 $('m').onclick=e=>{if(e.target.id==='m')$('m').classList.remove('on')};
-$('p').onclick=e=>{const i=+e.target.dataset.i;if(!i)return;$('m').classList.remove('on');L.push(i);try{localStorage.setItem('ayl',JSON.stringify(L))}catch(_){}
-star(i,true);$('say').textContent='أضاءت نجمتك: «'+P[i-1]+'»';$('g').scrollIntoView({behavior:'smooth',block:'center'})};
+$('p').onclick=async e=>{const i=+e.target.dataset.i;if(!i||busy)return;busy=1;$('m').classList.remove('on');
+const tmp={id:'me'+Date.now(),phrase:i};star(tmp,true);total++;count();$('say').textContent='أضاءت نجمتك: «'+P[i-1]+'»';$('g').scrollIntoView({behavior:'smooth',block:'center'});
+try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phrase:i})});if(!r.ok)throw 0;const d=await r.json();seen.add(d.id)}catch(_){$('say').textContent='أضاءت نجمتك على جهازك، وتعذر إرسالها الآن'}
+setTimeout(()=>busy=0,1500)};
+load(true);setInterval(load,6000);
 </script>
 </body>
 </html>
