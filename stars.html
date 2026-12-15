@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نجوم أبطال الصف الأول (ب) | ابتدائية عياش</title>
+<meta name="description" content="إهداء من أبطال الصف الأول (ب) بابتدائية عياش إلى جنود الوطن">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:#081726;color:#FDF9EC;line-height:1.7}
+.top{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#FDF9EC;color:#0B3B2A}
+.top img{height:58px;width:auto}
+.top b{display:block;font-size:20px;font-weight:900}
+.top span{font-size:13px;font-weight:700;color:#3F5F52}
+.hero{position:relative;text-align:center;padding:38px 18px 34px;overflow:hidden}
+.hero:before,.sky:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.hero:before{background-image:linear-gradient(#0B6B3Acc,#06402Bee),url(najma/f.webp)}
+.hero>*,.sky>*{position:relative;z-index:1}
+.tag{display:inline-block;background:#F5C542;color:#0B2A1C;font-weight:900;font-size:15px;padding:3px 18px;border-radius:30px}
+h1{font-size:clamp(26px,7vw,46px);font-weight:900;line-height:1.5;margin:14px auto 6px;max-width:15em}
+h1 em{font-style:normal;color:#F5C542}
+.count{font-size:18px;font-weight:700}
+.count b{display:inline-block;min-width:1.6em;font-size:34px;font-weight:900;color:#F5C542;vertical-align:middle}
+.btn{font:inherit;font-weight:900;font-size:20px;color:#0B2A1C;background:#F5C542;border:0;border-radius:40px;padding:10px 34px;margin-top:14px;cursor:pointer;box-shadow:0 0 0 6px #F5C54233,0 8px 24px #0006}
+.btn:active{transform:scale(.97)}
+.sky{position:relative;padding:30px 10px 40px;overflow:hidden}
+.sky:before{background-image:linear-gradient(#081726d9,#0B1E33cc 55%,#081726f2),url(najma/s.webp);background-position:center 20%}
+h2{text-align:center;font-size:24px;font-weight:900;color:#F5C542}
+.sub{text-align:center;font-size:15px;font-weight:500;color:#D7E3EE;margin-bottom:10px}
+.heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 2px;max-width:980px;margin:auto}
+.h{display:flex;flex-direction:column;align-items:center;padding:6px 0;animation:in .7s both}
+.h:nth-child(3n+2){transform:translateY(26px)}
+.h:nth-child(4n+1) svg{width:60px;height:60px}
+.h svg{width:74px;height:74px;fill:#F5C542;filter:drop-shadow(0 0 10px #F5C542) drop-shadow(0 0 22px #F5C54299);animation:tw 3s ease-in-out infinite}
+.h:nth-child(2n) svg{animation-duration:3.8s}
+.h:nth-child(3n) svg{animation-duration:4.6s;fill:#FFE28A}
+.h span{font-size:17px;font-weight:900;text-align:center;line-height:1.35;text-shadow:0 2px 8px #000}
+@keyframes tw{50%{opacity:.72;transform:scale(.9) rotate(8deg)}}
+@keyframes in{from{opacity:0}}
+.guests{padding:28px 14px 34px;background:#0B1E33}
+#g{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:980px;margin:auto}
+#g button{background:none;border:0;padding:4px;cursor:pointer;line-height:0}
+#g svg{width:30px;height:30px;fill:#BFE6F7;filter:drop-shadow(0 0 6px #8CD3F5)}
+#g .new svg{fill:#F5C542;animation:pop 1s}
+@keyframes pop{from{transform:scale(3);opacity:0}}
+#say{min-height:2em;text-align:center;font-size:19px;font-weight:700;color:#FDF9EC;margin-top:12px}
+footer{background:#06402B;text-align:center;font-size:15px;font-weight:700;padding:16px 12px}
+#m{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#m.on{display:flex}
+.box{background:#FDF9EC;color:#0B2A1C;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:18px 16px 22px}
+.box h3{font-size:21px;font-weight:900;text-align:center;margin-bottom:10px}
+.box button{display:block;width:100%;font:inherit;font-size:18px;font-weight:700;text-align:right;background:#fff;color:#0B2A1C;border:2px solid #0B6B3A;border-radius:16px;padding:9px 16px;margin-top:8px;cursor:pointer}
+.box button:active{background:#F5C542}
+.box .x{border:0;background:none;text-align:center;color:#5B6B63}
+@media(min-width:700px){.heroes{grid-template-columns:repeat(9,1fr)}.h svg{width:84px;height:84px}.top img{height:74px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="s" viewBox="0 0 100 100"><path d="M50 4l13 30 33 3-25 22 8 33-29-18-29 18 8-33L4 37l33-3z"/></symbol></svg>
+<header class="top"><img src="najma/l.webp" alt="شعار وزارة التعليم"><div><b>ابتدائية عياش</b><span>الإدارة العامة للتعليم بمنطقة جازان</span></div></header>
+<section class="hero">
+<p class="tag">نجمة لكل جندي</p>
+<h1>إهداء من أبطال الصف الأول (ب) إلى <em>جنود الوطن</em></h1>
+<p class="count">أضأنا <b id="n">٢٧</b> نجمة لجنود الوطن</p>
+<button class="btn" id="add">أضئ نجمتك</button>
+</section>
+<section class="sky">
+<h2>نجوم أبطالنا</h2>
+<p class="sub">سبع وعشرون نجمة، لكل بطل نجمة باسمه</p>
+<div class="heroes" id="h"></div>
+</section>
+<section class="guests">
+<h2>نجوم المحبين</h2>
+<p class="sub">اضغط أي نجمة لتقرأ ما كتب عليها</p>
+<div id="g"></div>
+<p id="say">كن أول من يضيء نجمة لجنود الوطن</p>
+</section>
+<footer>المعلمة: ثرية محمد جيلان &nbsp;|&nbsp; مديرة المدرسة: نادية حكمي</footer>
+<div id="m"><div class="box"><h3>اختر عبارتك لجنود الوطن</h3><div id="p"></div><button class="x" id="x">إغلاق</button></div></div>
+<script>
+const N=['أمير','البراء','الياس','بدر','جابر','جواد','حسين','خالد','خالد','خلف','راكان','رواد','ريان','سلطان','عاصم','عبدالرحمن','عبدالعزيز','عبدالعزيز','علي','علي','فيصل','محمد','مشاري','موسى','نايف','يحيى','يحيى'];
+const P=['حفظكم الله يا حماة الوطن','شكرا لكم يا جنودنا البواسل','أنتم فخرنا وعزنا','بكم ننام آمنين','اللهم انصر جنودنا واحفظهم','دمتم ذخرا للوطن'];
+const $=i=>document.getElementById(i),S='<svg><use href="#s"/></svg>',ar=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+$('h').innerHTML=N.map((n,i)=>`<div class="h" style="animation-delay:${i*70}ms">${S}<span>${n}</span></div>`).join('');
+$('p').innerHTML=P.map((t,i)=>`<button data-i="${i+1}">${t}</button>`).join('');
+let L=[];try{L=JSON.parse(localStorage.getItem('ayl')||'[]').filter(i=>P[i-1])}catch(_){}
+function star(i,fresh){const b=document.createElement('button');b.innerHTML=S;b.title=P[i-1];if(fresh)b.className='new';b.onclick=()=>{$('say').textContent='«'+P[i-1]+'»'};$('g').prepend(b);$('n').textContent=ar(27+$('g').children.length)}
+L.forEach(i=>star(i,false));$('n').textContent=ar(27+L.length);if(L.length)$('say').textContent='«'+P[L[L.length-1]-1]+'»';
+$('add').onclick=()=>$('m').classList.add('on');
+$('x').onclick=()=>$('m').classList.remove('on');
+$('m').onclick=e=>{if(e.target.id==='m')$('m').classList.remove('on')};
+$('p').onclick=e=>{const i=+e.target.dataset.i;if(!i)return;$('m').classList.remove('on');L.push(i);try{localStorage.setItem('ayl',JSON.stringify(L))}catch(_){}
+star(i,true);$('say').textContent='أضاءت نجمتك: «'+P[i-1]+'»';$('g').scrollIntoView({behavior:'smooth',block:'center'})};
+</script>
+</body>
+</html>
