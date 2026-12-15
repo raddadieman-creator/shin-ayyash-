@@ -1,1 +1,1 @@
-{"cleanUrls":true,"rewrites":[{"source":"/play","destination":"/index.html"}],"headers":[{"source":"/(.*)\\.(webp|png|jpg|woff2|mp4)","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]}]}
+{"cleanUrls":true,"headers":[{"source":"/(.*)\\.(webp|png|jpg|woff2|mp4)","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]}]}
