@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
       if (typeof b === 'string') b = JSON.parse(b || '{}');
       b = b || {};
       const p = +b.phrase || 0, t = String(b.text || '').trim().replace(/\s+/g, ' '), n = String(b.name || '').trim().replace(/\s+/g, ' ');
-      if (!(p >= 1 && p <= 6) && !TEXT.test(t)) return res.status(400).json({ error: 'phrase' });
+      if (!(p >= 1 && p <= 6) && !(b.k === 'ayyash-thuraya-27' && TEXT.test(t))) return res.status(400).json({ error: 'phrase' });
       if (n && !NAME.test(n)) return res.status(400).json({ error: 'name' });
       const id = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
       const star = { id, phrase: p >= 1 && p <= 6 ? p : 0, text: p >= 1 && p <= 6 ? '' : t, name: n };

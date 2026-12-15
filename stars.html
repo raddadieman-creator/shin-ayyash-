@@ -88,7 +88,7 @@ footer{background:#06402B;text-align:center;font-size:15px;font-weight:700;paddi
 <p id="say">كن أول من يضيء نجمة لجنود الوطن</p>
 </section>
 <footer>المعلمة: ثرية محمد جيلان &nbsp;|&nbsp; مديرة المدرسة: نادية حكمي</footer>
-<div id="m"><div class="box"><h3>أضئ نجمتك لجنود الوطن</h3><label>اسمي الأول (اختياري)</label><input id="nm" maxlength="15" placeholder="مثال: خالد" autocomplete="off"><label>أختار عبارة جاهزة</label><div id="p"></div><label>أو أكتب عبارتي</label><input id="tx" maxlength="60" placeholder="أكتب عبارتك لجنود الوطن" autocomplete="off"><button class="go" id="go">أضئ نجمتي بعبارتي</button><p id="er" style="color:#B3261E;font-weight:700;font-size:14px;min-height:1.4em;text-align:center"></p><button class="x" id="x">إغلاق</button></div></div>
+<div id="m"><div class="box"><h3>أضئ نجمتك لجنود الوطن</h3><label>اسمي الأول (اختياري)</label><input id="nm" maxlength="15" placeholder="مثال: خالد" autocomplete="off"><label>أختار عبارة جاهزة</label><div id="p"></div><div id="fr" hidden><label>أو أكتب عبارة الطالب (للمعلمة)</label><input id="tx" maxlength="60" placeholder="أكتب عبارتك لجنود الوطن" autocomplete="off"><button class="go" id="go">أضئ النجمة بهذه العبارة</button></div><p id="er" style="color:#B3261E;font-weight:700;font-size:14px;min-height:1.4em;text-align:center"></p><button class="x" id="x">إغلاق</button></div></div>
 <script>
 const N=['أمير','الياس','جابر','حسين','خالد','راكان','ريان','عاصم','عبدالعزيز','علي','فيصل','مشاري','نايف','يحيى'];
 const P=['حفظكم الله يا حماة الوطن','شكرا لكم يا جنودنا البواسل','أنتم فخرنا وعزنا','بكم ننام آمنين','اللهم انصر جنودنا واحفظهم','دمتم ذخرا للوطن'];
@@ -97,7 +97,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 $('h').innerHTML=N.map((n,i)=>`<button class="h" data-p="${P[i%6]}" style="animation-delay:${i*70}ms">${S}<span>${n}</span></button>`).join('');
 $('h').onclick=e=>{const h=e.target.closest('.h');document.querySelectorAll('.h.on').forEach(x=>x!==h&&x.classList.remove('on'));if(h){h.classList.toggle('on');$('say').textContent=h.textContent+': «'+h.dataset.p+'»'}};
 $('p').innerHTML=P.map((t,i)=>`<button data-i="${i+1}">${t}</button>`).join('');
-const API='https://najma-ayyash.vercel.app/api/stars';
+const API='https://najma-ayyash.vercel.app/api/stars',TCH=/[?&]t=1/.test(location.search);if(TCH)$('fr').hidden=false;
 let seen=new Set(),total=0,busy=0;
 const words=r=>r.phrase?P[r.phrase-1]:r.text,line=r=>(r.name?r.name+': ':'')+'«'+words(r)+'»';
 function star(r,fresh){if(seen.has(r.id)||!words(r))return;seen.add(r.id);const b=document.createElement('button');b.innerHTML=S+(r.name?'<span>'+esc(r.name)+'</span>':'');b.title=words(r);if(fresh)b.className='new';b.onclick=()=>{$('say').textContent=line(r)};$('g').prepend(b)}
@@ -111,7 +111,7 @@ async function send(phrase,text){if(busy)return;const name=$('nm').value.trim().
 if(name&&!NAME.test(name)){$('er').textContent='اكتب الاسم الأول بحروف عربية فقط';return}
 if(!phrase&&!TEXT.test(text)){$('er').textContent='اكتب العبارة بحروف عربية، من ٣ إلى ٦٠ حرفا';return}
 busy=1;$('m').classList.remove('on');const r={id:'me'+Date.now(),phrase:phrase||0,text:phrase?'':text,name};star(r,true);total++;count();$('say').textContent='أضاءت نجمتك: '+line(r);$('tx').value='';$('g').scrollIntoView({behavior:'smooth',block:'center'});
-try{const q=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phrase:phrase||0,text:phrase?'':text,name})});if(!q.ok)throw 0;const d=await q.json();seen.add(d.id)}catch(_){$('say').textContent='أضاءت نجمتك على جهازك، وتعذر إرسالها الآن'}
+try{const q=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phrase:phrase||0,text:phrase?'':text,name,k:TCH?'ayyash-thuraya-27':''})});if(!q.ok)throw 0;const d=await q.json();seen.add(d.id)}catch(_){$('say').textContent='أضاءت نجمتك على جهازك، وتعذر إرسالها الآن'}
 setTimeout(()=>busy=0,1500)}
 $('p').onclick=e=>{const i=+e.target.dataset.i;if(i)send(i,'')};
 $('go').onclick=()=>send(0,$('tx').value.trim().replace(/\s+/g,' '));
