@@ -40,6 +40,13 @@ h3{font-family:M;font-size:21px;line-height:1.5}
 .act b{background:var(--co);color:#fff;border-radius:8px 14px 14px 8px;padding:4px 15px;font-size:22px;display:flex;align-items:center;transform:skewX(-6deg);font-family:M}
 .act span{background:var(--pk2);border-radius:16px 4px 4px 16px;padding:7px 20px;font-family:M;font-size:22px}
 .note{font-size:16px;color:#6B5A5E}
+.stg{display:grid;gap:12px;max-width:640px;margin:0 auto}
+.sc{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid var(--pk2);border-radius:22px;box-shadow:0 5px 0 var(--pk2);padding:8px;text-align:right}
+.sc:nth-child(2){border-color:#F2C84B;box-shadow:0 5px 0 #F2C84B}.sc:nth-child(3){border-color:#7FC8A9;box-shadow:0 5px 0 #7FC8A9}
+.sc img{width:112px;height:112px;border-radius:16px;flex:none;object-fit:cover}
+.sc b{display:block;font-family:M;font-size:21px;color:var(--mr);margin-bottom:2px}
+.sc span{font-size:16px;font-weight:700;color:#4a3b3f;line-height:1.6}
+.sc i{font-style:normal;display:inline-block;background:#F5C542;color:#5a3d00;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-family:M;margin-left:6px;font-size:16px}
 .strat{display:inline-block;margin:6px auto 0;background:#FFF3C4;border:2px solid #F5C542;color:#6A4B00;font-weight:800;font-size:15px;padding:2px 14px;border-radius:30px}
 .pgb{flex:none;position:relative;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 3px var(--pk2),0 10px 0 -2px var(--pk2),0 16px 26px #0002;padding:0;width:auto!important;transform:rotate(-1deg)}
 .pgb img{width:auto;max-width:100%;max-height:calc(100dvh - 262px);min-height:200px}
@@ -220,7 +227,7 @@ const QS=[
  {p:'<img src="img/sun.webp" alt="">',q:'كلمة «شَمْس» تبدأ بحرف',o:['السين','الشين','الميم'],k:1},
  {p:'',q:'كيف ألون الحرف تلوينا صحيحا؟',o:['داخل حدود الحرف','خارج حدود الحرف'],k:0}];
 const mq=(set,end)=>`<div class="qz" data-end="${end}" data-s="${set}"></div>`;
-const paintS=()=>['أسمي الحرف وألونه','',()=>`${act(1,'ألون الحرف')}<p class="note">هذه حروف الصفحة ٢٥٧ من الكتاب. اختر لونا ثم لون بإصبعك داخل حدود الحرف.</p><div class="paint"></div>`];
+const paintS=()=>['أسمي الحرف وألونه','',()=>`<p class="strat">استراتيجية التعلم باللعب</p>${act(1,'ألون الحرف')}<p class="note">هذه حروف الصفحة ٢٥٧ من الكتاب. اختر لونا ثم لون بإصبعك داخل حدود الحرف.</p><div class="paint"></div>`];
 const huntS=()=>['نشاط إثرائي','',()=>`<div class="badge">🔎</div><h2>أصطاد حرف الشين</h2><p class="note">اضغط على كل حرف شين تجده. تذكر: فوقه ثلاث نقط.</p><div class="hunt"></div>`];
 const clapS=()=>['نشاط إثرائي','',()=>`<div class="badge">👂</div><h2>هل في الكلمة حرف الشين؟</h2><div class="clap"></div>`];
 const quizS=t=>[t,'',()=>mq('final','أحسنت، أنهيت الأسئلة')];
@@ -243,6 +250,7 @@ const T=[
 ['أنشودة القواعد','',()=>`<video src="show-rules.mp4" poster="img/poster4.jpg" controls playsinline preload="metadata"></video><p class="note">نسمع الأنشودة ونتذكر قواعدنا الخمس. الأنشودة: «أنشودة قوانين الدرس»، قناة نقطة.</p>`],
 ['القواعد الصفية عن بعد','',()=>`<h2>أطبق قواعد صفنا وأجمع النجوم</h2><div class="rules"></div>`],
 ['بطاقة الدرس','',()=>`<div class="sch"><img src="img/logo.webp" alt="وزارة التعليم"><span>الإدارة العامة للتعليم بمنطقة جازان<br>ابتدائية عياش</span></div><dl class="card"><div><dt>اليوم والتاريخ</dt><dd>الخميس ٨ / ٧ / ١٤٤٨هـ</dd></div><div><dt>المادة والصف</dt><dd>لغتي · الأول الابتدائي (ب)</dd></div><div><dt>الوحدة</dt><dd>الثالثة</dd></div><div><dt>عنوان الوحدة</dt><dd>مدينتي</dd></div><div><dt>موضوع الدرس</dt><dd>حرف (ش)</dd></div><div><dt>المكون</dt><dd>أسمي الحرف وألونه</dd></div><div><dt>الاستراتيجيات</dt><dd>١) النمذجة<br>٢) المنافسة بين بطلين<br>٣) التعلم باللعب</dd></div><div class="goal"><dt>الهدف من المكون</dt><dd>أن يتعرف الطالب على حرف (ش) شكلا وصوتا، ويميزه بصريا بين الحروف، ثم يلونه بطريقة صحيحة مع الالتزام بحدود الحرف.</dd></div></dl><p class="note">المعلمة: ثرية محمد جيلان · مديرة المدرسة: نادية حكمي</p>`],
+['استراتيجيات الدرس','',()=>`<h2>استراتيجيات درسنا</h2><div class="stg"><div class="sc"><img src="img/st_model.webp" alt="النمذجة"><div><b><i>١</i>النمذجة</b><span>معلمتي تقرأ وتلوّن أولا، وأنا أنظر جيدا ثم أقلّدها</span></div></div><div class="sc"><img src="img/st_comp.webp" alt="المنافسة بين بطلين"><div><b><i>٢</i>المنافسة بين بطلين</b><span>بطلان يتحديان بالإجابة، والفائز يجمع النقاط والنجوم</span></div></div><div class="sc"><img src="img/st_play.webp" alt="التعلم باللعب"><div><b><i>٣</i>التعلم باللعب</b><span>ألعب وألوّن وأصطاد الحروف، فأتعلم حرف الشين بمتعة</span></div></div></div>`],
 ['الفهم القرائي: قصة اليوم','',()=>`<div class="two">${page(256)}<div><h2>قصة الجمل والثعلب</h2>${rv('ماذا أشاهد في الصورة؟','جمل وثعلب ونهر')}${rv('ماذا أتوقع أن يحدث؟','أتوقع، ثم نشاهد القصة لنعرف')}<p class="note">كتاب لغتي، صفحة ٢٥٦</p></div></div>`],
 ['الفهم القرائي: القصة تتحرك','',()=>`<video src="story.mp4" poster="img/poster2.jpg" controls playsinline preload="metadata"></video><p class="note">نشاهد القصة، والمعلمة تقرأ. ثم نقرأ النص معا.</p>`],
 ['الفهم القرائي: القراءة','',()=>`<div class="steps"><span class="on">١ أستمع لقراءة معلمتي</span><span>٢ أردد بعد معلمتي</span><span>٣ أقرأ وحدي</span></div><p class="strat">استراتيجية النمذجة: المعلمة تقرأ أمامي أولا، ثم أقلدها</p><div class="rdw"><div class="pic"><img src="img/s_pic.webp" alt=""></div><div class="rd"><img src="img/s_txt.webp" alt="نص الجمل والثعلب"><i></i></div></div><div class="row"><button class="btn" data-ln="1">السطر التالي</button><button class="btn o" data-ln="-1">السطر السابق</button><button class="btn y" data-stp>الخطوة التالية</button></div>`],
@@ -258,7 +266,7 @@ paintS(),
 ['أجرد الحرف وأميز صوته','',()=>`<div class="two">${page(260)}<div><h2>الشين بالحركات</h2><div class="fact">${[['بالفتحة','شَـ','var(--co)'],['بالضمة','شُـ','var(--bl)'],['بالكسرة','شِـ','var(--lid)']].map(([a,b,c])=>`<button style="--c:${c}"><b>${a}</b><i><span>${b}</span></i></button>`).join('')}</div><div class="fact">${[['مد بالألف','شَا','var(--co)'],['مد بالواو','شُو','var(--bl)'],['مد بالياء','شِي','var(--lid)']].map(([a,b,c])=>`<button style="--c:${c}"><b>${a}</b><i><span>${b}</span></i></button>`).join('')}</div><p class="note">كتاب لغتي، صفحة ٢٦٠: النشاطان ٤ و٥</p></div></div>`],
 ...EXTRA(),huntS(),clapS(),
 ['نص إثرائي: يوم المهنة','',()=>`<div class="two">${page(264)}<div><h2>يوم المهنة</h2>${rv('أبحث عن كلمات فيها حرف الشين','شادي · شعر · الماشية · الخشن · تعيش · هشام · المنشار · الأشجار · ينشر · الخشب · مشهور')}${rv('ما مهنة جد هشام؟ وما آلته؟','نجار، وآلته المنشار')}${rv('أكمل: المهنة هي ...','إجابة مفتوحة')}<p class="note">كتاب لغتي، صفحة ٢٦٤. نص إثرائي لا يقيم عليه الطالب.</p></div></div>`],
-['المنافسة بين بطلين','',()=>`<div class="badge">🏆</div><div class="hero"><div><b>البطل الأول</b><i id="h0">٠</i><button data-h="0">+ نقطة</button></div><div><b>البطل الثاني</b><i id="h1">٠</i><button data-h="1">+ نقطة</button></div></div><div class="hq" id="hq">اضغط «سؤال جديد» ليبدأ التحدي</div><div class="row"><button class="btn" data-hq>سؤال جديد</button><button class="btn o" data-hr>تصفير النقاط</button></div>`],
+['المنافسة بين بطلين','',()=>`<p class="strat">استراتيجية المنافسة بين بطلين</p><div class="badge">🏆</div><div class="hero"><div><b>البطل الأول</b><i id="h0">٠</i><button data-h="0">+ نقطة</button></div><div><b>البطل الثاني</b><i id="h1">٠</i><button data-h="1">+ نقطة</button></div></div><div class="hq" id="hq">اضغط «سؤال جديد» ليبدأ التحدي</div><div class="row"><button class="btn" data-hq>سؤال جديد</button><button class="btn o" data-hr>تصفير النقاط</button></div>`],
 quizS('التقويم الختامي'),
 ['الختام','',()=>`<div class="badge">🌟</div><h2>ماذا تعلمت اليوم؟</h2>${['أعرف شكل حرف الشين','أنطق صوت حرف الشين','أميز حرف الشين بين الحروف','ألون حرف الشين داخل حدوده'].map(t=>`<button class="chk"><u>✓</u>${t}</button>`).join('')}<p><b>واجبي:</b> ألون حروف الشين في الصفحة ٢٥٧ من كتابي.</p><div class="lnk">${SELF}</div><button class="btn o" data-cp>نسخ رابط أنشطة الطالب</button>`]
 ];
