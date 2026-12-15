@@ -56,6 +56,15 @@ footer{background:#06402B;text-align:center;font-size:15px;font-weight:700;paddi
 .box .x{border:0;background:none;text-align:center;color:#5B6B63}
 @media(min-width:700px){.heroes{grid-template-columns:repeat(9,1fr)}.h svg{width:84px;height:84px}.top img{height:74px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.h{position:relative;cursor:pointer;background:none;border:0;color:inherit;font:inherit}
+.h:after{content:attr(data-p);position:absolute;bottom:calc(100% - 6px);left:50%;transform:translateX(-50%) scale(.6);background:#FDF9EC;color:#0B2A1C;font-size:14px;font-weight:700;line-height:1.5;padding:5px 12px;border-radius:14px;width:max-content;max-width:190px;opacity:0;pointer-events:none;transition:.2s;z-index:5;box-shadow:0 6px 16px #0008}
+.h:hover:after,.h:focus:after,.h.on:after{opacity:1;transform:translateX(-50%) scale(1)}
+.h:hover svg,.h.on svg{fill:#fff}
+#g button{display:flex;flex-direction:column;align-items:center;color:#D7E3EE;font:700 13px/1.4 Cairo,Tahoma,sans-serif;min-width:44px}
+.box input{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;border:2px solid #0B6B3A;border-radius:16px;padding:8px 14px;margin-top:8px;background:#fff;color:#0B2A1C;text-align:right}
+.box label{display:block;font-size:14px;font-weight:700;margin-top:10px;color:#3F5F52}
+.box .go{background:#F5C542;border-color:#F5C542;text-align:center;font-weight:900}
+.box{max-height:92vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -64,12 +73,12 @@ footer{background:#06402B;text-align:center;font-size:15px;font-weight:700;paddi
 <section class="hero">
 <p class="tag">نجمة لكل جندي</p>
 <h1>إهداء من أبطال الصف الأول (ب) إلى <em>جنود الوطن</em></h1>
-<p class="count">أضأنا <b id="n">٢٧</b> نجمة لجنود الوطن</p>
+<p class="count">أضأنا <b id="n">١٤</b> نجمة لجنود الوطن</p>
 <button class="btn" id="add">أضئ نجمتك</button>
 </section>
 <section class="sky">
 <h2>نجوم أبطالنا</h2>
-<p class="sub">سبع وعشرون نجمة، لكل بطل نجمة باسمه</p>
+<p class="sub">مر على نجمة البطل أو اضغطها لتقرأ عبارته</p>
 <div class="heroes" id="h"></div>
 </section>
 <section class="guests">
@@ -79,25 +88,33 @@ footer{background:#06402B;text-align:center;font-size:15px;font-weight:700;paddi
 <p id="say">كن أول من يضيء نجمة لجنود الوطن</p>
 </section>
 <footer>المعلمة: ثرية محمد جيلان &nbsp;|&nbsp; مديرة المدرسة: نادية حكمي</footer>
-<div id="m"><div class="box"><h3>اختر عبارتك لجنود الوطن</h3><div id="p"></div><button class="x" id="x">إغلاق</button></div></div>
+<div id="m"><div class="box"><h3>أضئ نجمتك لجنود الوطن</h3><label>اسمي الأول (اختياري)</label><input id="nm" maxlength="15" placeholder="مثال: خالد" autocomplete="off"><label>أختار عبارة جاهزة</label><div id="p"></div><label>أو أكتب عبارتي</label><input id="tx" maxlength="60" placeholder="أكتب عبارتك لجنود الوطن" autocomplete="off"><button class="go" id="go">أضئ نجمتي بعبارتي</button><p id="er" style="color:#B3261E;font-weight:700;font-size:14px;min-height:1.4em;text-align:center"></p><button class="x" id="x">إغلاق</button></div></div>
 <script>
-const N=['أمير','البراء','الياس','بدر','جابر','جواد','حسين','خالد','خالد','خلف','راكان','رواد','ريان','سلطان','عاصم','عبدالرحمن','عبدالعزيز','عبدالعزيز','علي','علي','فيصل','محمد','مشاري','موسى','نايف','يحيى','يحيى'];
+const N=['أمير','الياس','جابر','حسين','خالد','راكان','ريان','عاصم','عبدالعزيز','علي','فيصل','مشاري','نايف','يحيى'];
 const P=['حفظكم الله يا حماة الوطن','شكرا لكم يا جنودنا البواسل','أنتم فخرنا وعزنا','بكم ننام آمنين','اللهم انصر جنودنا واحفظهم','دمتم ذخرا للوطن'];
-const $=i=>document.getElementById(i),S='<svg><use href="#s"/></svg>',ar=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-$('h').innerHTML=N.map((n,i)=>`<div class="h" style="animation-delay:${i*70}ms">${S}<span>${n}</span></div>`).join('');
+const $=i=>document.getElementById(i),S='<svg><use href="#s"/></svg>',ar=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),B=N.length;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('h').innerHTML=N.map((n,i)=>`<button class="h" data-p="${P[i%6]}" style="animation-delay:${i*70}ms">${S}<span>${n}</span></button>`).join('');
+$('h').onclick=e=>{const h=e.target.closest('.h');document.querySelectorAll('.h.on').forEach(x=>x!==h&&x.classList.remove('on'));if(h){h.classList.toggle('on');$('say').textContent=h.textContent+': «'+h.dataset.p+'»'}};
 $('p').innerHTML=P.map((t,i)=>`<button data-i="${i+1}">${t}</button>`).join('');
 const API='https://najma-ayyash.vercel.app/api/stars';
 let seen=new Set(),total=0,busy=0;
-function star(r,fresh){if(seen.has(r.id))return;seen.add(r.id);const i=r.phrase,b=document.createElement('button');b.innerHTML=S;b.title=P[i-1];if(fresh)b.className='new';b.onclick=()=>{$('say').textContent='«'+P[i-1]+'»'};$('g').prepend(b)}
-function count(){$('n').textContent=ar(27+Math.max(total,seen.size))}
-async function load(first){try{const r=await fetch(API);if(!r.ok)return;const d=await r.json();total=d.count;d.stars.forEach(x=>star(x,!first));count();if(first&&d.stars.length)$('say').textContent='«'+P[d.stars[d.stars.length-1].phrase-1]+'»'}catch(_){}}
-$('add').onclick=()=>$('m').classList.add('on');
+const words=r=>r.phrase?P[r.phrase-1]:r.text,line=r=>(r.name?r.name+': ':'')+'«'+words(r)+'»';
+function star(r,fresh){if(seen.has(r.id)||!words(r))return;seen.add(r.id);const b=document.createElement('button');b.innerHTML=S+(r.name?'<span>'+esc(r.name)+'</span>':'');b.title=words(r);if(fresh)b.className='new';b.onclick=()=>{$('say').textContent=line(r)};$('g').prepend(b)}
+function count(){$('n').textContent=ar(B+Math.max(total,seen.size))}
+async function load(first){try{const r=await fetch(API);if(!r.ok)return;const d=await r.json();total=d.count;d.stars.forEach(x=>star(x,!first));count();if(first&&d.stars.length)$('say').textContent=line(d.stars[d.stars.length-1])}catch(_){}}
+$('add').onclick=()=>{$('er').textContent='';$('m').classList.add('on')};
 $('x').onclick=()=>$('m').classList.remove('on');
 $('m').onclick=e=>{if(e.target.id==='m')$('m').classList.remove('on')};
-$('p').onclick=async e=>{const i=+e.target.dataset.i;if(!i||busy)return;busy=1;$('m').classList.remove('on');
-const tmp={id:'me'+Date.now(),phrase:i};star(tmp,true);total++;count();$('say').textContent='أضاءت نجمتك: «'+P[i-1]+'»';$('g').scrollIntoView({behavior:'smooth',block:'center'});
-try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phrase:i})});if(!r.ok)throw 0;const d=await r.json();seen.add(d.id)}catch(_){$('say').textContent='أضاءت نجمتك على جهازك، وتعذر إرسالها الآن'}
-setTimeout(()=>busy=0,1500)};
+const NAME=/^[\u0621-\u064A ]{2,15}$/,TEXT=/^[\u0621-\u064A\u0660-\u0669 ،.!؟]{3,60}$/;
+async function send(phrase,text){if(busy)return;const name=$('nm').value.trim().replace(/\s+/g,' ');
+if(name&&!NAME.test(name)){$('er').textContent='اكتب الاسم الأول بحروف عربية فقط';return}
+if(!phrase&&!TEXT.test(text)){$('er').textContent='اكتب العبارة بحروف عربية، من ٣ إلى ٦٠ حرفا';return}
+busy=1;$('m').classList.remove('on');const r={id:'me'+Date.now(),phrase:phrase||0,text:phrase?'':text,name};star(r,true);total++;count();$('say').textContent='أضاءت نجمتك: '+line(r);$('tx').value='';$('g').scrollIntoView({behavior:'smooth',block:'center'});
+try{const q=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phrase:phrase||0,text:phrase?'':text,name})});if(!q.ok)throw 0;const d=await q.json();seen.add(d.id)}catch(_){$('say').textContent='أضاءت نجمتك على جهازك، وتعذر إرسالها الآن'}
+setTimeout(()=>busy=0,1500)}
+$('p').onclick=e=>{const i=+e.target.dataset.i;if(i)send(i,'')};
+$('go').onclick=()=>send(0,$('tx').value.trim().replace(/\s+/g,' '));
 load(true);setInterval(load,6000);
 </script>
 </body>
