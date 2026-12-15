@@ -193,6 +193,8 @@ main>*{flex-shrink:0}
 .pcs button{min-width:92px;font-family:N,serif;font-size:42px;line-height:1.5;background:#fff;border:4px solid var(--ye);border-radius:20px;box-shadow:0 6px 0 var(--yed);padding:0 10px 8px}
 .pcs button:disabled{opacity:.25}
 .fact+.fact{margin-top:0}
+.rh{display:flex;align-items:center;gap:12px;justify-content:center;text-align:right;margin-bottom:8px}.rh img{width:min(150px,30vw);border-radius:24px;border:4px solid #fff;box-shadow:0 0 0 3px var(--c),0 6px 0 var(--c);flex:none}
+@media(min-height:740px){.rh img{width:min(170px,32vw)}}
 </style>
 </head>
 <body>
@@ -233,10 +235,12 @@ const boardS=()=>['الصوت القصير والطويل','',()=>`${act(5,'أم
 const buildS=()=>['أحلل الكلمة وأركبها','',()=>`<h2>أرتب المقاطع لأكون الكلمة</h2><div class="bld"></div><p class="note">من «إنجازاتي» في الكتاب، صفحة ٢٦٣.</p>`];
 const EXTRA=()=>[setS('أقرأ الكلمة وأجرد الحرف','أقرأ الكلمة ثم أجرد الحرف','jar','النشاط ٤ في الكتاب، صفحة ٢٦٠.'),boardS(),setS('الصوت القصير والطويل','أميز بين الصوتين','long','القصير في أقل من ثانية، والطويل بمقدار حركتين.'),setS('مواضع حرف الشين','أين حرف الشين في الكلمة؟','pos','كلمات الدرس من الكتاب، صفحتا ٢٦٢ و٢٦٣.'),setS('أكمل الحرف الناقص','أختار شكل الشين المناسب','miss','النشاط ٧ في الكتاب، صفحة ٢٦٢.'),buildS(),setS('صورة وكلمة','أربط الصورة بكلمتها','pic','صور الصفحة ٢٥٩ وكلماتها.')];
 const T=[
+['صباح العلم والوطن','',()=>`<video src="show-watan.mp4" poster="img/poster3.jpg" controls playsinline preload="metadata"></video><p class="note">نقف باحترام: النشيد الوطني، ثم دعاء لبلادنا وجنودنا.</p>`],
 ['النشيد الوطني','',()=>`<div class="two">${page(10)}<div><h2>نقف باحترام ونردد النشيد الوطني</h2><audio id="an" src="anthem.m4a" preload="none"></audio><button class="btn g" data-an style="font-size:22px;padding:12px 30px">▶ أشغل النشيد الوطني</button>${rule('sit','أقف معتدلا','var(--ok)')}${rule('eye','أنظر إلى علم بلادي','var(--bl)')}${rule('hand','أردد بصوت واضح','var(--co)')}<p class="note">كتاب لغتي، صفحة ١٠</p></div></div>`],
 ['وطني وجنودنا البواسل','',()=>`<div class="badge">🇸🇦</div><h2>وطني المملكة العربية السعودية</h2><div class="grid">${rv('من يحمي حدود وطننا ليلا ونهارا؟','جنودنا البواسل')}${rv('ماذا نقول لجنود الوطن؟','شكرا لكم، حفظكم الله يا حماة الوطن')}${rv('كيف أخدم وطني وأنا طالب؟','أجتهد في دراستي وأحافظ على نظام مدرستي ونظافتها')}</div><h3 style="color:var(--okd)">إهداء من أبطال الصف الأول (ب) إلى جنود الوطن</h3><button class="btn y" data-nx>★ هيا إلى لوحة النجوم</button>`],
 ['لوحة النجوم','',()=>`<iframe class="nj" src="stars.html?t=1" title="لوحة نجوم أبطال الصف الأول (ب)"></iframe><div class="row"><button class="btn o" data-cs>نسخ رابط اللوحة للأهالي</button></div>`],
-['القواعد الصفية عن بعد','',()=>`<h2>قواعد صفنا في منصة مدرستي</h2><audio id="sg" src="rules-song.m4a" preload="none"></audio><div class="row"><button class="btn g" data-au="sg" data-l="أنشودة القواعد">▶ أنشودة القواعد</button></div><div class="rules"></div><p class="note" style="font-size:12.5px">الأنشودة: «أنشودة قوانين الدرس»، قناة نقطة</p>`],
+['أنشودة القواعد','',()=>`<video src="show-rules.mp4" poster="img/poster4.jpg" controls playsinline preload="metadata"></video><p class="note">نسمع الأنشودة ونتذكر قواعدنا الخمس. الأنشودة: «أنشودة قوانين الدرس»، قناة نقطة.</p>`],
+['القواعد الصفية عن بعد','',()=>`<h2>أطبق قواعد صفنا وأجمع النجوم</h2><div class="rules"></div>`],
 ['بطاقة الدرس','',()=>`<div class="sch"><img src="img/logo.webp" alt="وزارة التعليم"><span>الإدارة العامة للتعليم بمنطقة جازان<br>ابتدائية عياش</span></div><dl class="card"><div><dt>اليوم والتاريخ</dt><dd>الخميس ٨ / ٧ / ١٤٤٨هـ</dd></div><div><dt>المادة والصف</dt><dd>لغتي · الأول الابتدائي (ب)</dd></div><div><dt>الوحدة</dt><dd>الثالثة</dd></div><div><dt>عنوان الوحدة</dt><dd>مدينتي</dd></div><div><dt>موضوع الدرس</dt><dd>حرف (ش)</dd></div><div><dt>المكون</dt><dd>أسمي الحرف وألونه</dd></div><div class="goal"><dt>الهدف من المكون</dt><dd>أن يتعرف الطالب على حرف (ش) شكلا وصوتا، ويميزه بصريا بين الحروف، ثم يلونه بطريقة صحيحة مع الالتزام بحدود الحرف.</dd></div></dl><p class="note">المعلمة: ثرية محمد جيلان · مديرة المدرسة: نادية حكمي</p>`],
 ['الفهم القرائي: قصة اليوم','',()=>`<div class="two">${page(256)}<div><h2>قصة الجمل والثعلب</h2>${rv('ماذا أشاهد في الصورة؟','جمل وثعلب ونهر')}${rv('ماذا أتوقع أن يحدث؟','أتوقع، ثم نشاهد القصة لنعرف')}<p class="note">كتاب لغتي، صفحة ٢٥٦</p></div></div>`],
 ['الفهم القرائي: القصة تتحرك','',()=>`<video src="story.mp4" poster="img/poster2.jpg" controls playsinline preload="metadata"></video><p class="note">نشاهد القصة، والمعلمة تقرأ. ثم نقرأ النص معا.</p>`],
@@ -291,7 +295,7 @@ function initRules(el){const dn=[0,0,0,0,0];let ri=0;
 const fin=()=>{dn[ri]=1;yay();head();const m=el.querySelector('.msg');m.className='msg';m.textContent='أحسنت، التزمت بالقاعدة';setTimeout(()=>{const nx=dn.indexOf(0);if(nx<0)end();else show(nx)},1500)};
 const head=()=>el.querySelector('.rs').innerHTML=RL.map((r,i)=>`<button data-r="${i}" class="${dn[i]?'dn':''}${i==ri?' on':''}" style="--c:${r.c}">${dn[i]?'★':A(i+1)}</button>`).join('');
 const end=()=>{el.querySelector('.rb').innerHTML=`<div class="medal">🏅</div><h2>أنا ملتزم بقواعد صفي</h2><p class="msg">جمعت خمس نجوم</p>`;head();yay();setTimeout(yay,400)};
-const show=i=>{ri=i;const r=RL[i],bx=el.querySelector('.rb');bx.style.setProperty('--c',r.c);let h=`<h3 class="rt">${A(i+1)}. ${r.t}</h3><p class="rq">${r.q}</p>`;
+const show=i=>{ri=i;const r=RL[i],bx=el.querySelector('.rb');bx.style.setProperty('--c',r.c);let h=`<div class="rh"><img src="img/r${i+1}.webp" alt=""><div><h3 class="rt">${A(i+1)}. ${r.t}</h3><p class="rq">${r.q}</p></div></div>`;
  if(r.y=='pick'||r.y=='multi')h+=`<div class="ro">${r.o.map((o,j)=>`<button data-o="${j}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div>`;
  if(r.y=='mic')h+=`<button class="mic" data-mic><b>🎤</b><span>المايك مغلق</span></button>`;
  if(r.y=='hand')h+=`<button class="hand" data-hand><b>✋</b><span>أرفع يدي</span></button>`;
